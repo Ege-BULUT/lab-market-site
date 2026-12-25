@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Mıncık Market</title>
+<title>Lab Market</title>
 <meta name="robots" content="noindex">
 <meta name="description" content="Kapanış saatinde bir süpermarket kasası: 47 malzeme, 10 oyuncak, gerçek zamanlı 3D fizik.">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="menu">
+<div id="game">
 <canvas id="view" tabindex="0"></canvas>
 <header id="top" class="play">
   <button id="home" class="flat"></button>
@@ -28,13 +29,14 @@
 <div id="bubble" hidden></div>
 <div id="toast" role="status"></div>
 <main id="title">
-  <h1>MINCIK<br>MARKET</h1>
+  <h1>LAB<br>MARKET</h1>
   <p id="tag"></p>
   <div id="go"><button id="free"></button><button id="shift"></button></div>
   <div id="nights"></div>
   <p id="keys"></p>
   <button id="lang" class="flat"></button>
 </main>
+</div>
 <dialog id="list"><header><h2></h2><button class="x"></button></header><div class="rows"></div></dialog>
 <dialog id="opts"><header><h2></h2><button class="x"></button></header><div class="opt"></div></dialog>
 <pre id="meter" hidden></pre>

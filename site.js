@@ -8,7 +8,7 @@ if (lang === 'tr') setLang('tr');
 
 const small = () => matchMedia('(max-width: 860px), (max-height: 520px)').matches;
 start.onclick = () => { // the demo loads only when somebody asks for it; on a phone it takes the whole screen
-  frame = Object.assign(document.createElement('iframe'), { src: `demo/?lang=${lang}`, title: 'Mıncık Market demo', allow: 'autoplay; fullscreen' });
+  frame = Object.assign(document.createElement('iframe'), { src: `demo/?lang=${lang}`, title: 'Lab Market demo', allow: 'autoplay; fullscreen' });
   stage.append(frame); start.hidden = true; wait.hidden = close.hidden = false;
   if (small()) document.body.classList.add('playing'); else { full.hidden = !stage.requestFullscreen; stage.scrollIntoView({ block: 'center' }); }
   frame.focus();

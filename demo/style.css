@@ -1,6 +1,8 @@
 :root { --ink: #111714; --tag: #f4c400; --red: #c8201a; --go: #0c7446; --paper: #f3f4ee; --rail: #d5dad5; --steel: #98a29c; --f: 'Barlow Condensed', 'Arial Narrow', sans-serif; --m: 'Martian Mono', ui-monospace, monospace; }
 * { box-sizing: border-box; margin: 0; }
 html, body { height: 100%; overflow: hidden; background: var(--ink); color: var(--ink); font: 500 17px/1.25 var(--f); -webkit-user-select: none; user-select: none; }
+/* everything the game draws lives in #game; its transform makes it the box that fixed children sit in, so the stats bar can take a strip off the top */
+#game { position: fixed; inset: var(--mb, 0px) 0 0 0; transform: translateZ(0); overflow: hidden; }
 #view { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; outline: none; cursor: crosshair; }
 #view:focus-visible { outline: 3px solid var(--tag); outline-offset: -3px; }
 button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; }
@@ -173,5 +175,8 @@ dialog .x:hover { background: #cfd5cf; }
 .opt .go:hover { background: #2c3833; }
 .opt .go:disabled { opacity: .5; cursor: not-allowed; }
 .opt .res { font: 400 13px/1.5 var(--m); }
-#meter { position: fixed; left: 12px; top: 72px; z-index: 5; margin: 0; padding: 8px 10px; background: #0b100de0; color: #d6f5dd; font: 400 12px/1.45 var(--m); border-radius: 3px; pointer-events: none; white-space: pre; }
-@media (max-width: 720px) { #meter { top: 158px; left: 6px; font-size: 10px; padding: 6px 8px; } }
+#meter { position: fixed; left: 0; right: 0; top: 0; z-index: 5; margin: 0; padding: 4px 12px; background: #0b100d; color: #d6f5dd; font: 400 12px/18px var(--m); display: flex; flex-wrap: wrap; column-gap: 18px; pointer-events: none; border-bottom: 1px solid #22372c; }
+#meter span { white-space: nowrap; } #meter b { font-weight: 400; color: #7d9a87; margin-right: 6px; }
+@media (max-width: 720px) { #meter { font-size: 10px; line-height: 15px; column-gap: 12px; padding: 3px 6px; } }
+.opt .subs { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0 12px; margin: -6px 0 0 32px; }
+.opt .subs .tog { font-size: 16px; font-weight: 500; min-height: 36px; }
