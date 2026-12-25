@@ -9,7 +9,7 @@ h2 { font: 900 clamp(40px, 5vw, 72px)/.95 var(--f); letter-spacing: -.01em; text
 .tool { border: 2px solid currentColor; border-radius: 3px; background: none; color: inherit; font: 700 18px/1 var(--f); text-transform: uppercase; padding: 11px 18px; min-height: 44px; cursor: pointer; transition: background .14s, color .14s; } .tool:hover { background: var(--paper); color: var(--ink); }
 :focus-visible { outline: 3px solid var(--tag); outline-offset: 4px; } .btn:focus-visible { outline-color: var(--paper); }
 .skip { position: absolute; z-index: 9; left: 16px; top: -80px; background: var(--tag); color: var(--ink); padding: 12px 20px; } .skip:focus { top: 16px; }
-.lang { position: absolute; z-index: 4; right: 16px; top: 16px; min-width: 52px; min-height: 44px; border: 0; border-radius: 3px; background: #111714cc; color: var(--paper); font: 700 18px/1 var(--f); cursor: pointer; } .lang:hover { background: var(--paper); color: var(--ink); }
+.lang { display: grid; place-items: center; text-decoration: none; box-sizing: border-box; position: absolute; z-index: 4; right: 16px; top: 16px; min-width: 52px; min-height: 44px; border: 0; border-radius: 3px; background: #111714cc; color: var(--paper); font: 700 18px/1 var(--f); cursor: pointer; } .lang:hover { background: var(--paper); color: var(--ink); }
 [hidden] { display: none !important; }
 
 /* the tray, with the game's sign over it */

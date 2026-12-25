@@ -3,26 +3,45 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Lab Market, a physics sandbox at the supermarket till</title>
-<meta name="description" content="Pour lava on popcorn, feed a liquid cat to a black hole, stack jelly to the ceiling. 47 materials that react with each other in real time. Play the demo in your browser.">
+<title data-tr="Lab Market: tarayıcıda oynanan fizik sandbox oyunu">Lab Market: a physics sandbox game you play in the browser</title>
+<meta name="description" content="A physics sandbox game: pour lava on popcorn, feed a liquid cat to a black hole. 47 materials react in real time. Play the free demo in your browser." data-tr-content="Fizik sandbox oyunu: patlamış mısıra lav dök, sıvı kediyi kara deliğe ver. 47 malzeme birbirine gerçek zamanlı tepki verir. Ücretsiz demoyu tarayıcında oyna.">
 <meta name="theme-color" content="#111714">
-<link rel="canonical" href="https://lab-market.vercel.app/">
+<meta name="google-site-verification" content="s66rd8O_x1saL6PLGpSpIPeHmGazHyTo27NTPkK-GJg">
+<link rel="canonical" href="https://lab-market.vercel.app/" data-tr-href="https://lab-market.vercel.app/tr/">
+<link rel="alternate" hreflang="en" href="https://lab-market.vercel.app/">
+<link rel="alternate" hreflang="tr" href="https://lab-market.vercel.app/tr/">
+<link rel="alternate" hreflang="x-default" href="https://lab-market.vercel.app/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Lab Market">
-<meta property="og:description" content="47 materials that react with each other in real time, at a supermarket till after closing. Play the demo in your browser.">
-<meta property="og:url" content="https://lab-market.vercel.app/">
-<meta property="og:image" content="https://lab-market.vercel.app/img/hero-s.webp">
+<meta property="og:site_name" content="Lab Market">
+<meta property="og:locale" content="en_US" data-tr-content="tr_TR">
+<meta property="og:title" content="Lab Market: a physics sandbox game" data-tr-content="Lab Market: fizik sandbox oyunu">
+<meta property="og:description" content="47 materials that react with each other in real time, at a supermarket till after closing. Play the demo in your browser." data-tr-content="Kapanıştan sonra bir süpermarket kasasında, birbirine gerçek zamanlı tepki veren 47 malzeme. Demoyu tarayıcında oyna.">
+<meta property="og:url" content="https://lab-market.vercel.app/" data-tr-content="https://lab-market.vercel.app/tr/">
+<meta property="og:image" content="https://lab-market.vercel.app/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Lab Market: a pink jelly cube in a glass tray full of popping candy and popcorn" data-tr-content="Lab Market: patlayan şeker ve patlamış mısır dolu cam tepside pembe bir jöle küp">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="site.css">
+<meta name="twitter:title" content="Lab Market: a physics sandbox game" data-tr-content="Lab Market: fizik sandbox oyunu">
+<meta name="twitter:description" content="47 materials that react with each other in real time. Play the demo in your browser." data-tr-content="Birbirine gerçek zamanlı tepki veren 47 malzeme. Demoyu tarayıcında oyna.">
+<meta name="twitter:image" content="https://lab-market.vercel.app/img/og.jpg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"VideoGame","name":"Lab Market","url":"https://lab-market.vercel.app/","image":"https://lab-market.vercel.app/img/og.jpg",
+"description":"A physics sandbox game at a supermarket till after closing. 47 materials, 107 reactions and 10 toys, simulated on the graphics card in real time.",
+"genre":["Sandbox","Simulation"],"gamePlatform":["Web browser","Windows","macOS","Linux"],"applicationCategory":"Game","playMode":"SinglePlayer","inLanguage":["en","tr"],
+"screenshot":["https://lab-market.vercel.app/img/hero.webp","https://lab-market.vercel.app/img/shift.webp","https://lab-market.vercel.app/img/pulsar.webp"]}
+</script>
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/site.css">
 </head>
 <body>
 <a class="skip" href="#demo" data-tr="Demoya geç">Skip to the demo</a>
-<button class="lang" id="lang" type="button" aria-label="Türkçe">TR</button>
+<a class="lang" id="lang" href="/tr/" hreflang="tr" lang="tr" data-tr-href="/" aria-label="Türkçe" data-tr-label="English">TR</a>
 
 <header class="hero">
-  <img class="shot" src="img/hero.webp" srcset="img/hero-s.webp 1200w, img/hero.webp 2400w" sizes="100vw" width="2400" height="1350" fetchpriority="high"
+  <img class="shot" src="/img/hero.webp" srcset="/img/hero-s.webp 1200w, /img/hero.webp 2400w" sizes="100vw" width="2400" height="1350" fetchpriority="high"
     alt="A glass tray on a supermarket conveyor belt holds a pink jelly cube, a green slime, water and a heap of popping candy" data-alt-tr="Süpermarket bandındaki cam tepside pembe bir jöle küp, yeşil bir slime, su ve bir yığın patlayan şeker">
   <div class="lead">
     <h1>LAB<br>MARKET</h1>
@@ -37,7 +56,7 @@
     <h2 data-tr="Tarayıcıda dene">Try it in your browser</h2>
     <p data-tr="Demoda raftan 16 malzeme ve 2 oyuncak açık. Hiçbir şey kaydedilmez. WebGPU isteyen bir tarayıcı gerekir: Chrome, Edge veya yeni bir Safari.">The demo opens 16 materials and 2 toys from the shelf. Nothing is saved. It needs a browser with WebGPU: Chrome, Edge or a recent Safari.</p>
     <div class="stage" id="stage">
-      <img src="img/start.webp" alt="" width="1600" height="900" loading="lazy">
+      <img src="/img/start.webp" alt="" width="1600" height="900" loading="lazy">
       <button class="btn big" id="start" type="button" data-tr="Demoyu başlat">Start the demo</button>
       <p class="wait" role="status" hidden data-tr="Raflar diziliyor">Stocking the shelves</p>
       <button class="tool" id="close" type="button" hidden data-tr="Kapat">Close</button>
@@ -61,13 +80,13 @@
         <button type="button" aria-pressed="false" data-tr="Jöle, Slime, Bal">Jelly, Slime, Honey</button>
       </div>
     </div>
-    <div class="view" id="view"><img src="img/r0.webp" alt="Lava under water, steam rising" data-alt-tr="Suyun altında lav, yükselen buhar" width="1440" height="810" loading="lazy"></div>
+    <div class="view" id="view"><img src="/img/r0.webp" alt="Lava under water, steam rising" data-alt-tr="Suyun altında lav, yükselen buhar" width="1440" height="810" loading="lazy"></div>
   </div>
 </section>
 
 <section class="shift">
   <div class="wrap">
-    <img src="img/shift.webp" alt="The night shift: an order card asks for caramel popcorn while corn pops on lava" data-alt-tr="Gece vardiyası: sipariş kartı karamelli patlamış mısır istiyor, mısır lavın üstünde patlıyor" width="1600" height="900" loading="lazy">
+    <img src="/img/shift.webp" alt="The night shift: an order card asks for caramel popcorn while corn pops on lava" data-alt-tr="Gece vardiyası: sipariş kartı karamelli patlamış mısır istiyor, mısır lavın üstünde patlıyor" width="1600" height="900" loading="lazy">
     <div class="words">
       <h2 data-tr="Beş gece, yirmi müşteri">Five nights, twenty customers</h2>
       <p data-tr="Fırını kapanmış biri hamur istiyor, biri bir kedinin yetmediğini söylüyor, biri Pazartesi'den kurtulmak istiyor. Malzemeyi sen seçersin, kasa tartar.">One wants dough because the bakery closed, one says a single cat is not enough, one wants to get rid of Monday. You pick the materials, the till weighs the result.</p>
@@ -80,7 +99,7 @@
     <h2 data-tr="Oyuncaklar ve felaketler">Toys and disasters</h2>
     <p data-tr="Bowling topu, lastik ördek, plaj topu, kara delik, süper kütleli kara delik, pulsar, atom bombası, öksüren bomba, öksüren bebek ve ölmekte olan bir karınca. Hepsi malzemelere dokunur.">A bowling ball, a rubber duck, a beach ball, a black hole, a supermassive one, a pulsar, a nuclear bomb, a coughing bomb, a coughing baby and a dying ant. All of them touch the materials.</p>
   </div>
-  <img src="img/pulsar.webp" alt="A pulsar spins above the tray and sweeps its beam over sand and water" data-alt-tr="Tepsinin üstünde dönen bir pulsar ışınını kum ve suyun üzerinde gezdiriyor" width="1600" height="900" loading="lazy">
+  <img src="/img/pulsar.webp" alt="A pulsar spins above the tray and sweeps its beam over sand and water" data-alt-tr="Tepsinin üstünde dönen bir pulsar ışınını kum ve suyun üzerinde gezdiriyor" width="1600" height="900" loading="lazy">
 </section>
 
 <section class="engine">
@@ -105,7 +124,7 @@
 </section>
 </main>
 
-<footer><div class="wrap"><span>Lab Market</span><a href="credits.txt" data-tr="Emeği geçenler ve lisanslar">Credits and licences</a></div></footer>
-<script src="site.js" defer></script>
+<footer><div class="wrap"><span>Lab Market</span><a href="/credits.txt" data-tr="Emeği geçenler ve lisanslar">Credits and licences</a></div></footer>
+<script src="/site.js" defer></script>
 </body>
 </html>
