@@ -16,13 +16,27 @@
 <header id="top" class="play">
   <button id="home" class="flat"></button>
   <section id="order" aria-live="polite" hidden>
-    <p id="who"></p><p id="say"></p><ul id="goals"></ul>
+    <p id="who"></p><p id="say"></p><p id="heard" hidden></p><ul id="goals"></ul><div id="notes"></div>
     <button id="deliver" disabled></button>
   </section>
+  <button id="shopb" class="flat" hidden></button>
   <div id="scale"><b id="score">0</b><span id="mix"></span><i id="load"></i></div>
   <nav id="sys"></nav>
 </header>
 <nav id="tools" class="play"></nav>
+<nav id="jokers" class="play" hidden></nav>
+<div id="call" class="play" role="status" hidden></div>
+<div id="coach" role="status" hidden></div>
+<div id="pov" hidden><div class="hand"><svg class="back" viewBox="0 0 600 900" aria-hidden="true">
+<path class="sleeve" d="M232 900 Q262 800 330 760 L548 724 Q600 728 600 780 L600 900Z"/><path class="fold" d="M330 900 Q352 840 410 812M470 900 Q480 850 530 820"/>
+<path class="cuff" d="M300 790 Q420 742 600 742 L600 800 Q430 796 318 846Z"/>
+<path class="glove" d="M118 640 Q112 560 150 520 L438 470 Q500 470 506 540 L520 700 Q526 770 470 800 L260 812 Q170 806 140 740Z"/>
+<path class="crease" d="M200 760 Q300 790 420 770"/></svg>
+<div class="phone"><div class="scr"></div></div>
+<svg class="front" viewBox="0 0 600 900" aria-hidden="true">
+<g class="glove"><rect x="406" y="300" width="96" height="60" rx="29"/><rect x="410" y="370" width="98" height="62" rx="30"/><rect x="410" y="442" width="96" height="62" rx="30"/><rect x="404" y="514" width="88" height="58" rx="28"/></g>
+<path class="crease" d="M452 312 Q446 330 452 348M456 382 Q450 401 456 420M456 454 Q450 473 456 492M448 526 Q442 543 448 560"/>
+<g class="thumb"><path class="glove" d="M92 790 Q70 690 128 640 L222 566 Q262 540 284 572 Q302 602 270 626 L190 694 Q168 744 172 800Z"/><path class="crease" d="M200 600 Q214 618 232 620"/></g></svg></div><button class="skip"></button></div>
 <aside id="receipt" class="play"><button id="book"></button><ol id="slip" aria-live="polite"></ol></aside>
 <div id="shapes" class="play"></div>
 <footer id="shelf" class="play"><div id="rail"><div id="tabs" role="tablist"></div><input id="find" type="search" autocomplete="off" spellcheck="false" enterkeyhint="done"><button id="tall"></button></div><div id="goods"></div></footer>
@@ -32,7 +46,6 @@
   <h1>LAB<br>MARKET</h1>
   <p id="tag"></p>
   <div id="go"><button id="free"></button><button id="shift"></button></div>
-  <div id="nights"></div>
   <p id="keys"></p>
   <button id="lang" class="flat"></button>
 </main>
@@ -41,6 +54,8 @@
 <dialog id="opts"><header><h2></h2><button class="x"></button></header><div class="opt"></div></dialog>
 <pre id="meter" hidden></pre>
 <dialog id="done"><h2></h2><p></p><div class="coins"></div><button class="next"></button></dialog>
+<dialog id="shop"><header><h2></h2><b class="cash"></b><button class="x"></button></header><div class="rows"></div></dialog>
+<dialog id="unbox"><div class="stage"></div><button class="next"></button></dialog>
 <div id="fail" hidden></div>
 <script src="demo.js"></script>
 </body>
