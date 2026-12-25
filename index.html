@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mıncık Market, a physics sandbox at the supermarket till</title>
+<meta name="description" content="Pour lava on popcorn, feed a liquid cat to a black hole, stack jelly to the ceiling. 47 materials that react with each other in real time. Play the demo in your browser.">
+<meta name="theme-color" content="#111714">
+<link rel="canonical" href="https://lab-market.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mıncık Market">
+<meta property="og:description" content="47 materials that react with each other in real time, at a supermarket till after closing. Play the demo in your browser.">
+<meta property="og:url" content="https://lab-market.vercel.app/">
+<meta property="og:image" content="https://lab-market.vercel.app/img/hero-s.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#demo" data-tr="Demoya geç">Skip to the demo</a>
+<button class="lang" id="lang" type="button" aria-label="Türkçe">TR</button>
+
+<header class="hero">
+  <img class="shot" src="img/hero.webp" srcset="img/hero-s.webp 1200w, img/hero.webp 2400w" sizes="100vw" width="2400" height="1350" fetchpriority="high"
+    alt="A glass tray on a supermarket conveyor belt holds a pink jelly cube, a green slime, water and a heap of popping candy" data-alt-tr="Süpermarket bandındaki cam tepside pembe bir jöle küp, yeşil bir slime, su ve bir yığın patlayan şeker">
+  <div class="lead">
+    <h1>MINCIK<br>MARKET</h1>
+    <p data-tr="Kapanışa az kaldı, kasa boş, reyon dolu. Raftan ne istersen tepsiye dök ve ne olacağını izle.">Almost closing time. The till is empty and the shelves are full. Pour anything from the shelf into the tray and watch what happens.</p>
+    <a class="btn" href="#demo" data-tr="Demoyu oyna">Play the demo</a>
+  </div>
+</header>
+
+<main>
+<section id="demo" class="demo">
+  <div class="wrap">
+    <h2 data-tr="Tarayıcıda dene">Try it in your browser</h2>
+    <p data-tr="Demoda raftan 16 malzeme ve 2 oyuncak açık. Hiçbir şey kaydedilmez. WebGPU isteyen bir tarayıcı gerekir: Chrome, Edge veya yeni bir Safari.">The demo opens 16 materials and 2 toys from the shelf. Nothing is saved. It needs a browser with WebGPU: Chrome, Edge or a recent Safari.</p>
+    <div class="stage" id="stage">
+      <img src="img/start.webp" alt="" width="1600" height="900" loading="lazy">
+      <button class="btn big" id="start" type="button" data-tr="Demoyu başlat">Start the demo</button>
+      <p class="wait" role="status" hidden data-tr="Raflar diziliyor">Stocking the shelves</p>
+      <button class="tool" id="close" type="button" hidden data-tr="Kapat">Close</button>
+    </div>
+    <button class="tool" id="full" type="button" hidden data-tr="Tam ekran">Full screen</button>
+    <noscript><p>The demo needs JavaScript.</p></noscript>
+  </div>
+</section>
+
+<section class="react">
+  <div class="wrap">
+    <div class="words">
+      <h2 data-tr="Her şey her şeye tepki verir">Everything reacts to everything</h2>
+      <p data-tr="Lav suda taşa döner, mısır sıcakta patlar, karbonat sirkeyle köpürür. 107 tepkimenin hepsi tepside, gerçek zamanlı olur. Bulduğun her biri fişe yazılır.">Lava turns to stone in water, corn pops in the heat, baking soda foams with vinegar. All 107 reactions happen in the tray, in real time. Every one you find is printed on the receipt.</p>
+      <div class="slip" role="group" aria-label="Show a reaction">
+        <button type="button" aria-pressed="true" data-tr="Lav + Su">Lava + Water</button>
+        <button type="button" aria-pressed="false" data-tr="Mısır + Lav">Corn + Lava</button>
+        <button type="button" aria-pressed="false" data-tr="Karbonat + Sirke">Baking soda + Vinegar</button>
+        <button type="button" aria-pressed="false" data-tr="Sıvı Kedi + Kara delik">Liquid Cat + Black hole</button>
+        <button type="button" aria-pressed="false" data-tr="Barut + Lav">Gunpowder + Lava</button>
+        <button type="button" aria-pressed="false" data-tr="Jöle, Slime, Bal">Jelly, Slime, Honey</button>
+      </div>
+    </div>
+    <div class="view" id="view"><img src="img/r0.webp" alt="Lava under water, steam rising" data-alt-tr="Suyun altında lav, yükselen buhar" width="1440" height="810" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="shift">
+  <div class="wrap">
+    <img src="img/shift.webp" alt="The night shift: an order card asks for caramel popcorn while corn pops on lava" data-alt-tr="Gece vardiyası: sipariş kartı karamelli patlamış mısır istiyor, mısır lavın üstünde patlıyor" width="1600" height="900" loading="lazy">
+    <div class="words">
+      <h2 data-tr="Beş gece, yirmi müşteri">Five nights, twenty customers</h2>
+      <p data-tr="Fırını kapanmış biri hamur istiyor, biri bir kedinin yetmediğini söylüyor, biri Pazartesi'den kurtulmak istiyor. Malzemeyi sen seçersin, kasa tartar.">One wants dough because the bakery closed, one says a single cat is not enough, one wants to get rid of Monday. You pick the materials, the till weighs the result.</p>
+    </div>
+  </div>
+</section>
+
+<section class="toys">
+  <div class="wrap">
+    <h2 data-tr="Oyuncaklar ve felaketler">Toys and disasters</h2>
+    <p data-tr="Bowling topu, lastik ördek, plaj topu, kara delik, süper kütleli kara delik, pulsar, atom bombası, öksüren bomba, öksüren bebek ve ölmekte olan bir karınca. Hepsi malzemelere dokunur.">A bowling ball, a rubber duck, a beach ball, a black hole, a supermassive one, a pulsar, a nuclear bomb, a coughing bomb, a coughing baby and a dying ant. All of them touch the materials.</p>
+  </div>
+  <img src="img/pulsar.webp" alt="A pulsar spins above the tray and sweeps its beam over sand and water" data-alt-tr="Tepsinin üstünde dönen bir pulsar ışınını kum ve suyun üzerinde gezdiriyor" width="1600" height="900" loading="lazy">
+</section>
+
+<section class="engine">
+  <div class="wrap">
+    <h2 data-tr="Bunun için yazılmış bir fizik motoru">A physics engine written for this</h2>
+    <p data-tr="Her tane, her damla ekran kartında hesaplanır: sıvılar akar, kum yığılır, jöle sallanır, çikolata kırılır. Ayarlardan ızgarayı sıklaştırırsan tepside 236.000 parçacığa kadar çıkar.">Every grain and every drop is worked out on the graphics card: liquids flow, sand piles, jelly wobbles, chocolate snaps. Make the grid finer in the settings and the tray holds up to 236,000 particles.</p>
+    <ul class="facts">
+      <li><b>47</b> <span data-tr="malzeme">materials</span></li>
+      <li><b>107</b> <span data-tr="tepkime">reactions</span></li>
+      <li><b>10</b> <span data-tr="oyuncak">toys</span></li>
+      <li><b>20</b> <span data-tr="sipariş">orders</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="soon">
+  <div class="wrap">
+    <h2 data-tr="Yakında">Coming soon</h2>
+    <p data-tr="Tam oyun Windows ve Mac için Steam'e ve Epic'e geliyor: bütün raf, bütün oyuncaklar ve beş gecelik vardiya.">The full game is coming to Steam and Epic for Windows and Mac: the whole shelf, every toy and the five-night shift.</p>
+    <a class="btn" href="#demo" data-tr="Demoyu oyna">Play the demo</a>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>Mıncık Market</span><a href="credits.txt" data-tr="Emeği geçenler ve lisanslar">Credits and licences</a></div></footer>
+<script src="site.js" defer></script>
+</body>
+</html>
