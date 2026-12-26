@@ -1,6 +1,6 @@
 # Lab Market
 
-A physics sandbox game at a supermarket till after closing. Pour lava on popcorn, feed a liquid cat to a black hole, stack jelly to the ceiling: 47 materials and 10 toys react with each other in real time, simulated on the graphics card.
+A physics sandbox game at a supermarket till after closing. Pour lava on popcorn, feed a liquid cat to a black hole, stack jelly to the ceiling: 50 materials and 10 toys react with each other in real time, simulated on the graphics card.
 
 **Play the demo in your browser: https://lab-market.vercel.app** ([Türkçe](https://lab-market.vercel.app/tr/))
 

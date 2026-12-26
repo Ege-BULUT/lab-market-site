@@ -20,6 +20,8 @@ h2 { font: 900 clamp(40px, 5vw, 72px)/.95 var(--f); letter-spacing: -.01em; text
 h1 { display: inline-block; background: var(--tag); color: var(--red); font: 900 clamp(72px, 10vw, 150px)/.8 var(--f); letter-spacing: -.02em; padding: 18px 22px 20px 18px; transform: rotate(-3deg); transform-origin: 0 100%; box-shadow: 0 0 0 5px var(--tag), 0 0 0 9px var(--red); }
 .lead p { font-size: clamp(22px, 1.6vw + 8px, 30px); line-height: 1.2; margin: 34px 0 26px; text-shadow: 0 1px 10px #000; text-wrap: balance; }
 
+.film { padding: clamp(80px, 10vw, 140px) 0 0; } .film .wrap { display: grid; justify-items: center; text-align: center; }
+.film video { display: block; width: min(100%, 160svh - 120px); height: auto; aspect-ratio: 16 / 9; margin-top: 36px; background: #000; border-radius: 4px; box-shadow: 0 0 0 6px var(--rail), 0 0 0 10px var(--steel), 0 40px 90px #000a; }
 .demo { padding: clamp(80px, 10vw, 140px) 0; } .demo .wrap { display: grid; justify-items: center; text-align: center; }
 .stage { position: relative; width: min(100%, 160svh - 120px); aspect-ratio: 16 / 9; margin-top: 36px; overflow: hidden; background: #000; border-radius: 4px; box-shadow: 0 0 0 6px var(--rail), 0 0 0 10px var(--steel), 0 40px 90px #000a; } .stage > img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; } .stage:hover > img { transform: scale(1.02); }
 .stage::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 40%, #111714c0); pointer-events: none; transition: opacity .3s; } .stage.on::after { opacity: 0; }
