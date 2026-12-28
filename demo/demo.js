@@ -386,7 +386,7 @@ fn h3(p:vec3f)->f32{ return fract(sin(dot(p,vec3f(127.1,311.7,74.7)))*43758.5453
 fn n3(p:vec3f)->f32{ let i=floor(p); var f=fract(p); f=f*f*(3.0-2.0*f);
   return mix(mix(mix(h3(i),h3(i+vec3f(1,0,0)),f.x),mix(h3(i+vec3f(0,1,0)),h3(i+vec3f(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3f(0,0,1)),h3(i+vec3f(1,0,1)),f.x),mix(h3(i+vec3f(0,1,1)),h3(i+vec3f(1,1,1)),f.x),f.y),f.z); }
 fn rayDir(uv:vec2f)->vec3f { let n=vec2f(uv.x*2.0-1.0,1.0-uv.y*2.0); return w.f.xyz+w.r.xyz*n.x*w.r.w+w.u.xyz*n.y*w.u.w; } // z=1 along view axis
-fn heatCol(T:f32)->vec3f { let x=clamp((T-440.0)/900.0,0.0,1.2); return vec3f(1.0,0.16+0.30*x*x,0.012+0.10*x*x*x)*x*x*3.0; }
+fn heatCol(T:f32)->vec3f { let x=clamp((T-440.0)/900.0,0.0,1.2); return vec3f(1.0,0.11+0.24*x*x,0.008+0.07*x*x*x)*x*x*2.1; }
 struct VO { @builtin(position) p:vec4f, @location(0) uv:vec2f }
 @vertex fn vsFull(@builtin(vertex_index) i:u32)->VO { let q=vec2f(f32((i<<1u)&2u),f32(i&2u)); var o:VO; o.p=vec4f(q.x*2.0-1.0,1.0-q.y*2.0,0,1); o.uv=q; return o; }
 `,Z0=Se+`
@@ -515,10 +515,10 @@ struct SO { @builtin(position) p:vec4f, @location(0) q:vec2f, @location(1) @inte
   var o:SO; o.p=vec4f(2,2,2,1); if(v>5u){return o;} let p=A[i]; if(p.m<0.5){return o;} let mt=mats[u32(p.m)]; let q=quad(v); o.q=q; let t=w.eye.w;
   if(mt.kind<0.5){ let age=p.aux; let r=1.3+age*0.75; let al=smoothstep(0.0,0.25,age)*smoothstep(6.0,1.5,age);
     let g=0.5+0.5*clamp(p.x.y/30.0,0.0,1.0); let den=select(0.075,0.12,u32(p.m)==${k.smoke}u); o.p=proj(p.x,q,r); o.a=vec4f(mt.col*g*0.8+heatCol(p.T)*1.6,al*den); o.b=vec4f(0,p.seed,o.p.w,0); return o; }
-  if(has(mt.flags,32u)){ let k=clamp(p.aux/0.13,0.0,1.0); o.p=proj(p.x,q,1.6+3.0*k); o.a=vec4f(vec3f(5.0,2.2,0.6)*(1.0-k)*0.5,0.02); o.b=vec4f(1,p.seed,o.p.w,k); return o; }
+  if(has(mt.flags,32u)){ let k=clamp(p.aux/0.13,0.0,1.0); o.p=proj(p.x,q,1.6+3.0*k); o.a=vec4f(vec3f(5.0,1.8,0.35)*(1.0-k)*0.24,0.04); o.b=vec4f(1,p.seed,o.p.w,k); return o; }
   if(p.T>mt.ign&&p.seed>0.35&&p.b1.z<0.35){ let ph=fract(t*(0.9+0.7*p.seed)+p.seed*37.0); let sz=1.5*(1.0-ph)+0.35;
     let c=p.x+vec3f(sin(t*5.0+p.seed*60.0)*0.5*ph,0.4+ph*(4.0+3.5*p.seed),cos(t*4.3+p.seed*80.0)*0.5*ph);
-    o.p=proj(c,q*vec2f(0.75,1.25),sz); o.a=vec4f(mix(vec3f(3.4,1.75,0.45),vec3f(2.2,0.32,0.03),ph)*(1.0-ph)*0.34,0.015); o.b=vec4f(1,p.seed,o.p.w,ph); return o; }
+    o.p=proj(c,q*vec2f(0.75,1.25),sz); o.a=vec4f(mix(vec3f(3.4,1.35,0.26),vec3f(2.2,0.28,0.02),ph)*(1.0-ph)*0.17,0.03); o.b=vec4f(1,p.seed,o.p.w,ph); return o; }
   // dust: chips knocked off brittle things and fast powder leave a faint cloud of their own colour
   let dm=u32(p.m); let sp=length(p.v);
   if(((has(mt.flags,2u)&&p.aux>0.5)||dm==${k.flour}u||dm==${k.cement}u||dm==${k.ash}u)&&sp>14.0&&fract(p.seed*173.0)>0.55){ let k=clamp((sp-14.0)/45.0,0.0,1.0);
@@ -563,7 +563,9 @@ fn volAt(p:vec3f)->vec4f { let q=p/WN; let o=max(max(abs(q.x-0.5),abs(q.z-0.5))-
 fn envAt(d:vec3f,l:f32)->vec3f { return textureSampleLevel(env,smp,d,l).rgb; }
 fn shadow(p:vec3f)->f32 { var s=0.0; var t=1.6; for(var i=0;i<7;i++){ s+=volAt(p+L*t).a*(0.9+f32(i)*0.45); t+=1.1+f32(i)*0.55; } return exp(-s*0.34); }
 fn ggx(n:vec3f,v:vec3f,l:vec3f,r:f32,f0:vec3f)->vec3f { let h=normalize(v+l); let a=max(r*r,0.004); let nh=max(dot(n,h),0.0); let d=nh*nh*(a*a-1.0)+1.0; let nl=max(dot(n,l),0.0); let nv=max(dot(n,v),0.05); let k=a*0.5; let g=1.0/((nl*(1.0-k)+k)*(nv*(1.0-k)+k)*4.0); return (f0+(1.0-f0)*pow(1.0-max(dot(v,h),0.0),5.0))*min(a*a/(PI*d*d),14.0)*g*nl; }
-fn lit(p:vec3f,n:vec3f,v:vec3f,alb:vec3f,rough:f32,metal:f32,scat:f32)->vec3f {
+fn lit(p:vec3f,n:vec3f,v:vec3f,alb0:vec3f,rough:f32,metal:f32,scat:f32)->vec3f {
+  // the whitest real things (snow, foam) return about 70 to 80 percent of the light; at 97 every fold in them burns out
+  let alb=alb0*(1.0-0.34*(1.0-metal)*smoothstep(0.45,0.95,min(alb0.r,min(alb0.g,alb0.b))));
   let sh=shadow(p+n*0.7); let a1=volAt(p+n*1.7).a; let a2=volAt(p+n*3.6+vec3f(0,0.8,0)).a; let ao=exp(-(a1*0.75+a2*0.4));
   let f0=mix(vec3f(0.04),alb,metal); let nv=max(dot(n,v),0.0); let fr=f0+(max(vec3f(1.0-rough),f0)-f0)*pow(1.0-nv,5.0);
   let nl=dot(n,L); let wrap=clamp((nl+scat*0.7)/(1.0+scat*0.7),0.0,1.0);
@@ -716,7 +718,7 @@ fn normalAt(px:vec2i,z:f32,p:vec3f)->vec4f { let hi=vec2i(w.res.xy)-1;
   if(m==${k.gold}u&&T>650.0){ ro=0.1; }
   if(mt.em>=1.0&&!has(mt.flags,32u)){ let k=n3(p*vec3f(0.9,1.2,0.9)+vec3f(0,-w.eye.w*0.25,0))*0.6+n3(p*2.3+w.eye.w*0.1)*0.4; c=c*0.5+heatCol(T-620.0*smoothstep(0.40,0.66,k))*1.15; } else { c+=heatCol(T)*select(1.0,0.75,me>0.5); }
   if(T>mt.ign){ c+=vec3f(1.6,0.45,0.06)*(0.4+0.6*n3(p*1.4-vec3f(0,w.eye.w*2.0,0))); }
-  if(has(mt.flags,32u)){ c+=vec3f(7.0,3.4,1.0); }
+  if(has(mt.flags,32u)){ c+=vec3f(4.6,1.9,0.42); }
   if(m==${k.cat}u&&w.cat.w>250.0){ // face looks at you from wherever the middle of the cat is
     let s=clamp(pow(w.cat.w,0.3333)*0.10,0.7,2.2); let d=p-vec3f(w.cat.x,mix(w.cat.y,w.misc.x,0.45),w.cat.z); let q=vec2f(dot(d,w.r.xyz),dot(d,w.u.xyz))/s;
     let bl=step(0.03,fract(w.eye.w*0.21)); let e=vec2f(abs(q.x)-1.15,(q.y-0.2)/mix(0.12,1.0,bl)); let r=length(e*vec2f(1.0,1.15));
@@ -748,7 +750,7 @@ fn normalAt(px:vec2i,z:f32,p:vec3f)->vec4f { let hi=vec2i(w.res.xy)-1;
 @group(0) @binding(34) var bl:texture_2d<f32>;
 @group(0) @binding(32) var zB:texture_2d<f32>;
 @group(0) @binding(22) var<uniform> dir:vec4f;
-@fragment fn bright(i:VO)->@location(0) vec4f { var c=vec3f(0); let px=w.res.zw; for(var y=0;y<2;y++){ for(var x=0;x<2;x++){ let s=min(textureSampleLevel(src,smp,i.uv+(vec2f(f32(x),f32(y))*2.0-1.0)*px,0.0).rgb,vec3f(9.0)); let l=max(s.r,max(s.g,s.b)); c+=s*smoothstep(mix(1.3,1.05,w.fx.w),mix(3.2,2.9,w.fx.w),l); } } return vec4f(c*0.25,1); }
+@fragment fn bright(i:VO)->@location(0) vec4f { var c=vec3f(0); let px=w.res.zw; for(var y=0;y<2;y++){ for(var x=0;x<2;x++){ let s=min(textureSampleLevel(src,smp,i.uv+(vec2f(f32(x),f32(y))*2.0-1.0)*px,0.0).rgb,vec3f(9.0)); let l=max(s.r,max(s.g,s.b)); c+=s/(1.0+l*0.16*w.fx.w)*smoothstep(mix(1.3,1.5,w.fx.w),3.2,l); } } return vec4f(c*0.25,1); }
 @fragment fn gauss(i:VO)->@location(0) vec4f { var c=textureSampleLevel(src,smp,i.uv,0.0).rgb*0.14; let st=dir.xy/vec2f(textureDimensions(src)); for(var k=1;k<=9;k++){ let g=0.14*exp(-f32(k*k)/26.0)*1.0; let o=st*(f32(k)*1.6-0.4); c+=(textureSampleLevel(src,smp,i.uv+o,0.0).rgb+textureSampleLevel(src,smp,i.uv-o,0.0).rgb)*g; } return vec4f(c*0.93,1); }
 // depth of field for the trailer: a single-pass gather on a golden-angle spiral (after D. Gustafsson); z is the ray depth
 fn coc(z:f32)->f32 { return min(w.fx.y*abs(1.0-w.fx.x/max(z,1.0)),w.fx.y)*w.res.y/1080.0; }
@@ -788,6 +790,8 @@ fn tone(x:vec3f)->vec3f { let c=x*0.72; return clamp((c*(2.51*c+0.03))/(c*(2.43*
     let sg=(dot(ao,dn)*d1-dot(ao,ax))/den; let s=clamp(sg,-60.0,60.0); let q3=b.x+ax*s; let u3=dot(q3-ro,dn); let dd=length(ro+dn*u3-q3); let wd=0.45+abs(s)*0.075; let lz=z*length(rd);
     if(u3>0.0&&u3<lz+1.5){ c+=vec3f(0.35,0.62,1.5)*exp(-dd*dd/(wd*wd))*(0.25+1.6*exp(-abs(s)*0.09)); } let gl=length(cross(ao,dn)); c+=vec3f(0.5,0.8,1.6)*0.9*exp(-gl*0.55/b.r*2.0)*step(length(ao)-3.0,lz); }
   c=c*holeC.a+holeC.rgb; c+=textureSampleLevel(bl,smp,q,0.0).rgb*mix(0.55,w.fx.z,w.fx.w)*mix(1.0,holeC.a,0.8);
+  // very bright light is held back by its strongest channel, so fire and lava stay orange instead of burning out to white
+  let hi=max(c.r,max(c.g,c.b)); if(hi>1.0){ c*=(1.0+(hi-1.0)/(1.0+(hi-1.0)*0.22))/hi; }
   c+=vec3f(1.0,0.93,0.80)*w.misc.z*14.0*(0.35+exp(-2.0*length(i.uv-0.5)));
   let vg=q-0.5; c*=1.0-dot(vg,vg)*0.42; c=tone(c); c=pow(c,vec3f(1.0/2.2)); c=mix(c,c*c*(3.0-2.0*c),0.22);
   return vec4f(c+(h2(q*w.res.xy+w.eye.w)-0.5)/255.0,1); }
